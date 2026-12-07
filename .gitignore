@@ -1,0 +1,8 @@
+# Written by native/install.ps1; they contain paths of this computer
+native/config.json
+native/host.bat
+native/takenote.json
+
+# Build output
+dist/
+__pycache__/

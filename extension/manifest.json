@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "TakeNote",
+  "version": "1.1.0",
+  "description": "Save YouTube videos and pages to markdown, and images to a folder, in one keystroke.",
+  "icons": { "48": "icon.svg", "96": "icon.svg" },
+  "permissions": ["activeTab", "menus", "nativeMessaging", "notifications", "scripting"],
+  "host_permissions": ["<all_urls>"],
+  "content_security_policy": { "extension_pages": "script-src 'self'" },
+  "background": { "scripts": ["lib.js", "extract.js", "background.js"] },
+  "action": {
+    "default_title": "TakeNote: save this page (Alt+Shift+S)",
+    "default_icon": "icon.svg"
+  },
+  "options_ui": { "page": "options.html" },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": { "default": "Alt+Shift+S" },
+      "description": "Save the current page or video"
+    }
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "takenote@local",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": { "required": ["none"] }
+    }
+  }
+}
